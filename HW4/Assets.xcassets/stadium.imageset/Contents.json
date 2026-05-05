@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "FrameMocks_b045f0ea-b6ff-4b05-9fc9-1a77f1f54f21.jpeg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

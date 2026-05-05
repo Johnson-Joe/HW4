@@ -1,21 +1,29 @@
-//
-//  ContentView.swift
-//  HW4
-//
-//  Created by 114-2Workshop15 on 2026/4/29.
-//
-
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            EventIntroView()
+                .tabItem {
+                    Image(systemName: "baseball")
+                    Text("Intro")
+                }
+            TeamIntroView()
+                .tabItem {
+                    Image(systemName: "person.3.fill")
+                    Text("Teams")
+                }
+            PickView()
+                .tabItem {
+                    Image(systemName: "heart")
+                    Text("Favorite")
+                }
+            ScheduleView()
+                .tabItem {
+                    Image(systemName: "book")
+                    Text("information")
+                }
         }
-        .padding()
     }
 }
 
