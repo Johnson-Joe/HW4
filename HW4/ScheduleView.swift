@@ -1,5 +1,4 @@
 // ScheduleView.swift
-// 中華職棒電子書 - 賽程分頁
 import SwiftUI
 
 struct ScheduleView: View {

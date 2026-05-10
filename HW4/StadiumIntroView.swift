@@ -1,24 +1,20 @@
-// StadiumIntroView.swift
-// 中華職棒電子書 - 球場介紹分頁（改為可挑選喜歡的球隊）
 import SwiftUI
 
-// 可重用的最愛儲存鍵
+
 private let favoriteTeamsKey = "favoriteTeamsIDs"
 
 struct PickView: View {
-    // 使用球隊名稱作為穩定 ID（與 MLBTeam.id 一致）持久化
     @AppStorage(favoriteTeamsKey) private var favoriteIDsData: Data = Data()
     @State private var favoriteIDs: Set<String> = []
     @State private var searchText: String = ""
 
-    // 兩欄顯示收藏
+
     private let favoriteColumns: [GridItem] = [GridItem(.flexible()), GridItem(.flexible())]
 
     var body: some View {
         NavigationStack {
             
                 List {
-                    // 收藏區
                     if !favoriteIDs.isEmpty {
                         Section("Favorite") {
                             LazyVGrid(columns: favoriteColumns, spacing: 12) {
@@ -39,7 +35,7 @@ struct PickView: View {
                         }
                     }
                     
-                    // 可挑選清單（依分區分段）
+
                     ForEach(MLBDivision.allCases, id: \.self) { division in
                         let teams = (MLBData.teamsByDivision[division] ?? [])
                             .filter { searchText.isEmpty ? true : $0.name.localizedCaseInsensitiveContains(searchText) }

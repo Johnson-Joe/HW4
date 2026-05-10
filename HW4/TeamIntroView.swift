@@ -1,9 +1,7 @@
 // TeamIntroView.swift
-// 中華職棒電子書 - 球隊介紹分頁（MLB 版本）
 import SwiftUI
 import CoreLocation
 
-// 六個分區
 enum MLBDivision: CaseIterable, Hashable {
     case alEast, alCentral, alWest, nlEast, nlCentral, nlWest
 
@@ -19,31 +17,28 @@ enum MLBDivision: CaseIterable, Hashable {
     }
 }
 
-// 球隊資料模型（含座標與介紹文字）
+
 struct MLBTeam: Identifiable {
     var id: String { name }
-    let name: String      // 顯示名稱（中文）
-    let logo: String      // 資產名稱（例如："yankees"）
+    let name: String
+    let logo: String
     let division: MLBDivision
-    let coordinate: CLLocationCoordinate2D // 主場球場座標
-    let intro: String                      // 每隊專屬介紹
+    let coordinate: CLLocationCoordinate2D
+    let intro: String
 }
 
 extension MLBTeam: Equatable {
     static func == (lhs: MLBTeam, rhs: MLBTeam) -> Bool {
-        // Use the stable identifier for equality
         return lhs.id == rhs.id
     }
 }
 
 extension MLBTeam: Hashable {
     func hash(into hasher: inout Hasher) {
-        // Hash the stable identifier
         hasher.combine(id)
     }
 }
 
-// 靜態資料來源：30 隊，六區各五隊（座標以主場球場為準）
 enum MLBData {
     static let teamsByDivision: [MLBDivision: [MLBTeam]] = [
         .alEast: [
